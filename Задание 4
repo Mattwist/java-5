@@ -1,0 +1,61 @@
+public interface Comparable<T> {
+    int compareTo(T o);
+}
+public interface MyComparable<T> {
+    int compareTo(T other);
+}
+public class Student implements MyComparable<Student> {
+    private final int iDNumber;
+    private final String fullName;
+    private final double gpa;
+
+    public Student(int iDNumber, String fullName, double gpa) {
+        this.iDNumber = iDNumber;
+        this.fullName = fullName;
+        this.gpa = gpa;
+    }
+
+    public int getIDNumber() { return iDNumber; }
+    public String getFullName() { return fullName; }
+    public double getGpa() { return gpa; }
+
+    @Override
+    public int compareTo(Student other) {
+        return Integer.compare(this.iDNumber, other.iDNumber);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Student{id=%d, name='%s', gpa=%.2f}", iDNumber, fullName, gpa);
+    }
+}
+public class MySelectionSort {
+    public static <T extends MyComparable<T>> void sort(T[] list) {
+        for (int i = 0; i < list.length - 1; i++) {
+            int min = i;
+            for (int j = i + 1; j < list.length; j++) {
+                if (list[j].compareTo(list[min]) < 0) {
+                    min = j;
+                }
+            }
+            T tmp = list[i];
+            list[i] = list[min];
+            list[min] = tmp;
+        }
+    }
+}
+import java.util.Arrays;
+
+public class Task4Test {
+    public static void main(String[] args) {
+        Student[] students = {
+                new Student(5, "Ivanov", 4.5),
+                new Student(2, "Petrov", 3.9),
+                new Student(8, "Sidorov", 4.1)
+        };
+
+        MySelectionSort.sort(students);
+
+        Arrays.stream(students).forEach(System.out::println);
+    }
+}
