@@ -1,0 +1,61 @@
+import java.util.Comparator;
+
+public class SortingStudentsByGPA implements Comparator<Student> {
+    @Override
+    public int compare(Student a, Student b) {
+        // по убыванию: больше GPA — раньше
+        return Double.compare(b.getGpa(), a.getGpa());
+        // если нужен стабильный порядок при равных GPA:
+        // int c = Double.compare(b.getGpa(), a.getGpa());
+        // return (c != 0) ? c : Integer.compare(a.getIDNumber(), b.getIDNumber());
+    }
+}
+public class QuickSort {
+    public static <T> void sort(T[] a, Comparator<? super T> cmp) {
+        quickSort(a, 0, a.length - 1, cmp);
+    }
+
+    private static <T> void quickSort(T[] a, int lo, int hi, Comparator<? super T> cmp) {
+        if (lo >= hi) return;                          // базовый случай
+        int p = partition(a, lo, hi, cmp);
+        quickSort(a, lo, p - 1, cmp);                  // шаг рекурсии
+        quickSort(a, p + 1, hi, cmp);
+    }
+
+    private static <T> int partition(T[] a, int lo, int hi, Comparator<? super T> cmp) {
+        T pivot = a[hi];
+        int i = lo - 1;
+        for (int j = lo; j < hi; j++) {
+            if (cmp.compare(a[j], pivot) <= 0) {
+                i++;
+                swap(a, i, j);
+            }
+        }
+        swap(a, i + 1, hi);
+        return i + 1;
+    }
+
+    private static <T> void swap(T[] a, int i, int j) {
+        T t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+}
+import java.util.Arrays;
+import java.util.Random;
+
+public class Task2Test {
+    public static void main(String[] args) {
+        Random rnd = new Random();
+        Student[] students = new Student[10];
+        for (int i = 0; i < students.length; i++) {
+            students[i] = new Student(i + 1, "Student#" + i, 2.0 + rnd.nextDouble() * 3.0);
+        }
+
+        System.out.println("До сортировки:");
+        Arrays.stream(students).forEach(System.out::println);
+
+        QuickSort.sort(students, new SortingStudentsByGPA());
+
+        System.out.println("\nПосле быстрой сортировки по GPA (по убыванию):");
+        Arrays.stream(students).forEach(System.out::println);
+    }
+}
