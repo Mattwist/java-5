@@ -1,0 +1,39 @@
+public class InsertionSort {
+    /** Сортирует массив любых Comparable-объектов по возрастанию. */
+    public static void sort(Comparable[] list) {
+        for (int i = 1; i < list.length; i++) {
+            Comparable key = list[i];
+            int j = i - 1;
+            // сдвигаем элементы, которые больше key, вправо
+            while (j >= 0 && list[j].compareTo(key) > 0) {
+                list[j + 1] = list[j];
+                j--;
+            }
+            list[j + 1] = key;
+        }
+    }
+}
+import java.util.Arrays;
+import java.util.Random;
+
+public class Task1Test {
+    public static void main(String[] args) {
+        Random rnd = new Random();
+        Student[] students = new Student[10];
+        for (int i = 0; i < students.length; i++) {
+            students[i] = new Student(
+                    rnd.nextInt(1000),             // случайный iDNumber
+                    "Student#" + i,
+                    2.0 + rnd.nextDouble() * 3.0    // GPA от 2.0 до 5.0
+            );
+        }
+
+        System.out.println("До сортировки:");
+        Arrays.stream(students).forEach(System.out::println);
+
+        InsertionSort.sort(students);                  // сортировка вставками
+
+        System.out.println("\nПосле сортировки по iDNumber:");
+        Arrays.stream(students).forEach(System.out::println);
+    }
+}
