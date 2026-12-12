@@ -1,0 +1,59 @@
+public class MergeStudents {
+    /** Сливает два уже отсортированных массива в один, сохраняя порядок. */
+    public static Student[] merge(Student[] a, Student[] b) {
+        Student[] result = new Student[a.length + b.length];
+        int i = 0, j = 0, k = 0;
+        while (i < a.length && j < b.length) {
+            if (a[i].compareTo(b[j]) <= 0) result[k++] = a[i++];
+            else                          result[k++] = b[j++];
+        }
+        while (i < a.length) result[k++] = a[i++];
+        while (j < b.length) result[k++] = b[j++];
+        return result;
+    }
+}
+public class MergeSort {
+    public static void sort(Comparable[] a) {
+        if (a.length < 2) return;                       // базовый случай
+        int mid = a.length / 2;
+        Comparable[] left  = Arrays.copyOfRange(a, 0, mid);
+        Comparable[] right = Arrays.copyOfRange(a, mid, a.length);
+
+        sort(left);                                     // шаг рекурсии
+        sort(right);
+
+        // слияние
+        int i = 0, j = 0, k = 0;
+        while (i < left.length && j < right.length) {
+            if (left[i].compareTo(right[j]) <= 0) a[k++] = left[i++];
+            else                                  a[k++] = right[j++];
+        }
+        while (i < left.length)  a[k++] = left[i++];
+        while (j < right.length) a[k++] = right[j++];
+    }
+}
+import java.util.Arrays;
+
+public class Task3Test {
+    public static void main(String[] args) {
+        Student[] group1 = {
+                new Student(5, "Ivanov",   4.5),
+                new Student(2, "Petrov",   3.9),
+                new Student(8, "Sidorov",  4.1)
+        };
+        Student[] group2 = {
+                new Student(3, "Kuznetsov", 4.8),
+                new Student(7, "Smirnov",   3.3),
+                new Student(9, "Popov",     4.0)
+        };
+
+        // Сортируем каждую группу (можно и без этого, если данные уже упорядочены)
+        MergeSort.sort(group1);
+        MergeSort.sort(group2);
+
+        Student[] merged = MergeStudents.merge(group1, group2);
+
+        System.out.println("Объединённый отсортированный список:");
+        Arrays.stream(merged).forEach(System.out::println);
+    }
+}
