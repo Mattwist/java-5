@@ -1,0 +1,26 @@
+public class Student implements Comparable<Student> {
+    private final int iDNumber;
+    private final String fullName;
+    private final double gpa;          // итоговый балл
+
+    public Student(int iDNumber, String fullName, double gpa) {
+        this.iDNumber = iDNumber;
+        this.fullName = fullName;
+        this.gpa = gpa;
+    }
+
+    public int getIDNumber() { return iDNumber; }
+    public String getFullName() { return fullName; }
+    public double getGpa() { return gpa; }
+
+    /** Естественный порядок — по номеру студенческого (iDNumber). */
+    @Override
+    public int compareTo(Student other) {
+        return Integer.compare(this.iDNumber, other.iDNumber);
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Student{id=%d, name='%s', gpa=%.2f}", iDNumber, fullName, gpa);
+    }
+}
